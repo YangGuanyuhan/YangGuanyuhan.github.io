@@ -7,18 +7,20 @@ import Contact from '@/components/sections/Contact/Contact'
 import Footer from '@/components/Footer/Footer'
 import Experience from '@/components/sections/Experience/Experience'
 import Gallery from '@/components/sections/Gallery/Gallery'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function App() {
+  const { copy } = useLanguage()
   return (
     <>
       <a className="skip-link" href="#main">
-        跳到主要内容
+        {copy.skip}
       </a>
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Experience />
         <Projects />
+        <Experience />
         <About />
         <Skills />
         <Gallery />

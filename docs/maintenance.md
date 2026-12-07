@@ -2,28 +2,38 @@
 
 ## 设计约定
 
-黑白灰底色、磨砂玻璃、柔和光影与清晰的中文标题。界面不使用彩色强调；个人照片保留原有色彩，不应用黑白滤镜。材料与容器宽度统一放在 `src/styles/tokens.css`；布局和断点集中在 `src/index.css`。
+默认英文，支持中文切换并在浏览器记住选择。文案位于 src/data/translations.ts；中文原项目数据继续保留在 src/data/projects.ts，英文翻译保持原指标、来源与适用范围。
 
-正文始终直接可见，不依赖滚动动画触发。项目图形是本地 SVG 技术概念图；项目指标来自原始项目资料，不代表不同平台之间的统一基准测试。
+Manrope 用于展示标题，Inter 用于正文；字体随网站加载，无外部字体服务请求。颜色与字体系在 src/styles/tokens.css，布局在 src/styles/site.css，src/index.css 是入口。跟随系统深浅外观，磨砂只用于功能导航，照片保持原色。
 
-## 更新照片
+个人标识按用户要求为简笔画小太阳，页头位于 src/components/ui/BrandMark.tsx，浏览器图标位于 public/favicon.svg。项目图标在 ProjectGlyph.tsx。动画采用 Motion；设计与许可说明见 apple-design-review.md 及 public/third-party-notices.txt。
 
-历史照片归档在 `assets/originals/`。新增原图保留于本地 `images/`（已加入 Git 忽略），在压缩脚本中登记后运行 `npm run images` 生成无元数据的网页副本，再更新 profile.ts 的路径和固有尺寸。应先查看原图与生成结果，确认展示位置没有裁掉主体。不要将简历、实习报告、证件、成绩单等原始材料复制进仓库。
+## 照片与实况
+
+12 份新附件的完整原件在本地 images/20261208/，该目录不公开、不提交到 Git。包含 9 份不同照片，其中 8 份 JPEG 含内嵌实况视频；3 份重复附件也保留。旧原图与旧网页照片均保留。
+
+网页封面由 scripts/optimize-images.mjs 生成，指定名字可只处理本次素材，例如：
+
+```sh
+node scripts/optimize-images.mjs tennis-sunset snorkeling shark
+```
+
+实况由 scripts/prepare-live-photos.mjs 读取 JPEG 内的 MP4，并把完整提取视频留在 images/20261208/motion-originals/，H.264/AAC 网页副本写入 public/media/。需要本机 ffmpeg 与 ffprobe，核对帧数及时长后写入本地 import-report.json；重复运行会核对并复用已存在的副本，不删除或覆盖原件。
+
+相册内容在 src/data/gallery.ts，所有照片嵌入纵向页面，桌面多列、手机单列，无横向拖动、翻页或加载更多。实况静音自动循环，可见时播放、离屏暂停，允许手动暂停和放大。打开查看器暂停背景实况，Escape 关闭并返回焦点。查看器可通过原生视频控件开启原声音轨。
+
+实况媒体自动播放遵循本次用户的明确要求；系统减少动态设置用于关闭界面位移等装饰动效。
 
 ## 发布验收
 
-- 执行 `npm run lint`、`npm run check:public`、`npm run build`。
-- 在生产预览查看 1440px 桌面、768px 平板、390px 手机以及 320px 窄屏。
-- 亲自检查首屏、所有章节、底部、项目展开状态与移动导航截图。
-- 检查页面无横向滚动，图片全部加载，控制台无错误。
-- 影像区使用懒加载，全页截图前先滚动经过所有照片并等待解码；不要将未触发懒加载的空白截图误认为完整验收。
-- 点击导航，验证锚点不被页头遮挡；移动菜单应支持关闭、选择导航和 Escape。
-- 验证每个项目详情展开/收起，邮箱复制反馈及外部链接。
-- 使用减少动态效果设置验证内容可见。
-- 发布成功后再次打开线上页面，核对最新资源哈希并复查桌面和手机。
+- 执行 npm run lint、npm run check:public、npm run format:check、npm run build。
+- 检查 1440px、1024px、768px、390px、320px，双语与系统深色模式。
+- 检查 200% 文字放大、增强对比度、减少透明度与键盘焦点。
+- 所有照片在截图前等待解码，不能把懒加载中的黑色背景当作验收结果。
+- 验证实况确实自动循环、离屏暂停、手动暂停与恢复；不能只看封面或按钮标签。
+- 验证相册全部展示、查看器、项目展开、菜单 Escape、锚点及复制邮箱。
+- 发布后核对线上 HTML 资源哈希与最终 dist 一致。
 
-本地截图存放于 `output/playwright/`，该目录不提交到 Git。
+## 版本保留
 
-## 整理说明
-
-已整合重复的旧版启动、检查清单、总结与部署文档；移除不再引用的背景动画、鼠标跟随、重复动效组件及构建缓存文件。历史版本可从 Git 记录恢复。
+重构前的源码、资源、文档、配置及旧 dist 保留在网站目录旁 website-backups/20261208-apple-redesign-before/；第一版中间结果保留在该备份下 first-pass/。本次不删除文件，不打包 ZIP，不安装 Apple Design Skill。

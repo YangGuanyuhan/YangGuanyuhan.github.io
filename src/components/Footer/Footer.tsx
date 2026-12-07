@@ -1,18 +1,18 @@
 import { ArrowUp } from 'lucide-react'
 import Container from '@/components/layout/Container'
-import { profile } from '@/data/profile'
+import { useLanguage } from '@/context/LanguageContext'
 export default function Footer() {
+  const { copy } = useLanguage()
   return (
     <footer className="site-footer">
       <Container className="footer-inner">
         <p>
-          © {new Date().getFullYear()} {profile.name}
+          © {new Date().getFullYear()} {copy.name}
         </p>
-        <span className="footer-motto" lang="en">
-          Built with care. Driven by curiosity.
-        </span>
+        <span className="footer-motto">{copy.footer.motto}</span>
         <a className="text-link" href="#hero">
-          回到顶部 <ArrowUp size={14} aria-hidden="true" />
+          {copy.footer.top}
+          <ArrowUp size={15} aria-hidden="true" />
         </a>
       </Container>
     </footer>

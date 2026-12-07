@@ -1,26 +1,21 @@
 import { GraduationCap, Award } from 'lucide-react'
-import { education } from '@/data/education'
+import { useLanguage } from '@/context/LanguageContext'
 export default function EducationCard() {
+  const { copy } = useLanguage()
   return (
     <article className="info-card">
       <span className="card-icon">
-        <GraduationCap size={21} strokeWidth={1.6} aria-hidden="true" />
+        <GraduationCap size={22} strokeWidth={1.5} aria-hidden="true" />
       </span>
-      <h3>教育背景</h3>
-      <p className="school-name">{education.school}</p>
-      <p className="school-english">SOUTHERN UNIVERSITY OF SCIENCE AND TECHNOLOGY</p>
-      <p className="education-detail">
-        {education.major} · {education.level}
-      </p>
-      <p className="education-date">
-        {education.year} · {education.location}
-      </p>
-      {education.honors.map((honor) => (
-        <span className="honor" key={honor}>
-          <Award size={13} aria-hidden="true" />
-          {honor}
-        </span>
-      ))}
+      <h3>{copy.about.education}</h3>
+      <p className="school-name">{copy.about.school}</p>
+      <p className="school-english">{copy.about.schoolFull}</p>
+      <p className="education-detail">{copy.about.major}</p>
+      <p className="education-date">{copy.about.date}</p>
+      <span className="honor">
+        <Award size={15} aria-hidden="true" />
+        {copy.about.honor}
+      </span>
     </article>
   )
 }

@@ -1,15 +1,16 @@
 import { BookOpen } from 'lucide-react'
-import { courses } from '@/data/education'
+import { useLanguage } from '@/context/LanguageContext'
 export default function CoursesCard() {
+  const { copy } = useLanguage()
   return (
     <article className="info-card">
       <span className="card-icon">
-        <BookOpen size={20} strokeWidth={1.6} aria-hidden="true" />
+        <BookOpen size={22} strokeWidth={1.5} aria-hidden="true" />
       </span>
-      <h3>知识的底座</h3>
+      <h3>{copy.about.coursesTitle}</h3>
       <ul className="course-list">
-        {courses.map((course) => (
-          <li key={course}>{course}</li>
+        {copy.about.courses.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </article>

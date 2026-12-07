@@ -1,22 +1,27 @@
-import { profile } from '@/data/profile'
+import { useReducedMotionPreference as useReducedMotion } from '@/hooks/useReducedMotionPreference'
+import { useLanguage } from '@/context/LanguageContext'
+import * as m from 'motion/react-m'
+
 export default function HeroText() {
+  const { copy } = useLanguage()
+  const reduceMotion = useReducedMotion()
   return (
     <>
-      <p className="hero-intro">
-        <span className="status-dot" aria-hidden="true" />
-        COMPUTER SCIENCE · SUSTECH
-      </p>
-      <h1 id="hero-title">{profile.name}</h1>
-      <p className="hero-tagline" lang="en">
-        Code. Explore. Repeat.
-      </p>
-      <p className="hero-description">
-        <strong>南方科技大学 · 计算机科学与技术 · 2027 届</strong>
-        <br />
-        关注计算机视觉、开源软件与 AI 应用。
-        <br />
-        认真打磨每一次实现，也为生活保留好奇。
-      </p>
+      <p className="hero-intro">{copy.hero.intro}</p>
+      <h1 id="hero-title">
+        {copy.hero.title.map((line, index) => (
+          <m.span
+            key={index}
+            className="hero-display-line"
+            initial={reduceMotion ? false : { y: 32 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {line}
+          </m.span>
+        ))}
+      </h1>
+      <p className="hero-description">{copy.hero.description}</p>
     </>
   )
 }

@@ -1,13 +1,14 @@
 import { Languages as LanguagesIcon } from 'lucide-react'
-import { languages } from '@/data/skills'
+import { useLanguage } from '@/context/LanguageContext'
 export default function Languages() {
+  const { copy } = useLanguage()
   return (
     <div className="languages">
       <span className="languages-label">
-        <LanguagesIcon size={16} aria-hidden="true" />
-        语言能力
+        <LanguagesIcon size={17} aria-hidden="true" />
+        {copy.skills.languages}
       </span>
-      {languages.map((language) => (
+      {copy.skills.languageItems.map((language) => (
         <span key={language.name}>
           {language.name}
           <span>{language.level}</span>
