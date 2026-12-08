@@ -1,24 +1,32 @@
-import { useReducedMotionPreference as useReducedMotion } from '@/hooks/useReducedMotionPreference'
 import { useLanguage } from '@/context/LanguageContext'
-import * as m from 'motion/react-m'
+import { Fragment, type CSSProperties } from 'react'
 
 export default function HeroText() {
   const { copy } = useLanguage()
-  const reduceMotion = useReducedMotion()
   return (
     <>
       <p className="hero-intro">{copy.hero.intro}</p>
-      <h1 id="hero-title">
-        {copy.hero.title.map((line, index) => (
-          <m.span
-            key={index}
-            className="hero-display-line"
-            initial={reduceMotion ? false : { y: 32 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {line}
-          </m.span>
+      <h1 id="hero-title" aria-label={copy.hero.title.join(' ')}>
+        {copy.hero.title.map((line, lineIndex) => (
+          <span key={line} className="hero-display-line" aria-hidden="true">
+            {line.split(' ').map((word, wordIndex) => (
+              <Fragment key={`${line}-${wordIndex}`}>
+                {wordIndex > 0 ? ' ' : null}
+                <span className="hero-word-window">
+                  <span
+                    className="hero-word"
+                    style={
+                      {
+                        '--word-delay': `${0.1 + lineIndex * 0.28 + wordIndex * 0.08}s`,
+                      } as CSSProperties
+                    }
+                  >
+                    {word}
+                  </span>
+                </span>
+              </Fragment>
+            ))}
+          </span>
         ))}
       </h1>
       <p className="hero-description">{copy.hero.description}</p>

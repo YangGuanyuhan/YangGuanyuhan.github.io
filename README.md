@@ -36,6 +36,17 @@ npm run preview
 
 Motion powers restrained title and section animations. Photos and live footage retain their original color. The page follows system light/dark appearance; interface motion supports Reduced Motion. As explicitly requested, live photographs autoplay independently of that interface preference and provide a pause button.
 
+### Title entrance
+
+The opening headline rises through a mask in staggered word groups, with a brief blur-to-focus transition and a long, smooth deceleration. The name and description fade into place around it. The sequence starts automatically, plays once, settles within 1.6 seconds, and remains still when the pointer moves or the page scrolls. Reduced Motion displays the final text immediately. Both English and Chinese use the same treatment.
+
+The user-supplied local presentation, The Last Boring Slide, informed the large typography, masked word reveals, and fast-start / slow-stop timing. Its assets, fonts, and presentation engine are not part of the website.
+
+This is an original CSS animation with no added dependencies or external media. Typography references consulted on GitHub:
+
+- [React Bits](https://github.com/DavidHDev/react-bits): staggered text entrances.
+- [Codrops Text Character Animations](https://github.com/codrops/TextCharacterAnimations): character-by-character reveals and spatial typography. No source from either project is bundled here.
+
 ## Asset library and OpenCV evidence
 
 All external media sources are stored in the project’s [assets/ library](assets/README.md). AGENTS.md requires future media to enter this library before web copies are generated. Original travel and live photos are under assets/photos/; OpenCV material is under assets/opencv/.
