@@ -1876,10 +1876,15 @@ body:has(.media-dialog[open]) {
   html {
     scroll-behavior: auto;
   }
-  .hero-word,
-  .hero-intro,
+  /* Keep the explicitly requested one-time introduction visible on Windows too. */
+  .hero-word {
+    animation-duration: 1100ms !important;
+  }
+  .hero-intro {
+    animation-duration: 700ms !important;
+  }
   .hero-description {
-    animation: none;
+    animation-duration: 800ms !important;
   }
   *,
   *::before,

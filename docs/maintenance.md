@@ -26,6 +26,8 @@ node scripts/optimize-images.mjs tennis-sunset snorkeling shark
 
 实况媒体自动播放遵循本次用户的明确要求；系统减少动态设置用于关闭界面位移等装饰动效。
 
+首页名字、标题与简介按用户要求自动入场一次，结束后定格；这段入场在系统关闭常规动画时也保留。验收必须覆盖浏览器的原生动态效果偏好，不能只在强制 `no-preference` 的测试环境中检查。
+
 ## OpenCV 作品素材
 
 原始证书 PDF 和 easy_hard.jpg 在 assets/opencv/。证书按完整单页渲染预览，匹配图片保持完整内容与长宽比。页面位于 Projects/OpenCVEvidence.tsx，匹配图支持原生 dialog 放大、Escape 关闭和焦点返回；证书卡片打开完整 PDF。

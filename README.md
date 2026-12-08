@@ -34,11 +34,11 @@ npm run preview
 - src/components/ui/BrandMark.tsx and public/favicon.svg: the little-sun mark.
 - src/components/ui/LiveMedia.tsx: muted autoplay, looping, offscreen pause, and manual playback.
 
-Motion powers restrained title and section animations. Photos and live footage retain their original color. The page follows system light/dark appearance; interface motion supports Reduced Motion. As explicitly requested, live photographs autoplay independently of that interface preference and provide a pause button.
+Motion powers restrained section animations. Photos and live footage retain their original color. The page follows system light/dark appearance; section motion supports Reduced Motion. As explicitly requested, the one-time title entrance and live photographs play independently of that interface preference, and live photographs provide a pause button.
 
 ### Title entrance
 
-The opening headline rises through a mask in staggered word groups, with a brief blur-to-focus transition and a long, smooth deceleration. The name and description fade into place around it. The sequence starts automatically, plays once, settles within 1.6 seconds, and remains still when the pointer moves or the page scrolls. Reduced Motion displays the final text immediately. Both English and Chinese use the same treatment.
+The opening headline rises through a mask in staggered word groups, with a brief blur-to-focus transition and a long, smooth deceleration. The name and description fade into place around it. The sequence starts automatically, plays once, settles within 1.6 seconds, and remains still when the pointer moves or the page scrolls. Both English and Chinese use the same treatment. At the owner's request, this single entrance also plays when the operating system disables general animation; the rest of the site's reduced-motion behavior is unchanged. Verify it with the browser's native media preferences as well as explicit media emulation.
 
 The user-supplied local presentation, The Last Boring Slide, informed the large typography, masked word reveals, and fast-start / slow-stop timing. Its assets, fonts, and presentation engine are not part of the website.
 
