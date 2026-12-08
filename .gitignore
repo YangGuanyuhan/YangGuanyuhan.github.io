@@ -32,3 +32,6 @@ output/
 
 # Personal photo inbox: publish only metadata-free web derivatives.
 /images/
+/assets/photos/
+/assets/opencv/
+/assets/import-*.json

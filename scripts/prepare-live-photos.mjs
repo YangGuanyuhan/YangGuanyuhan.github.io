@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { existsSync } from 'node:fs'
 import sharp from 'sharp'
 
-const originals = new URL('../images/20261208/', import.meta.url)
+const originals = new URL('../assets/photos/20261208/', import.meta.url)
 const extracted = new URL('motion-originals/', originals)
 const media = new URL('../public/media/', import.meta.url)
 await mkdir(extracted, { recursive: true })

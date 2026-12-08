@@ -2,11 +2,19 @@ import { readdir, readFile } from 'node:fs/promises'
 import { extname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { createHash } from 'node:crypto'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const textExtensions = new Set(['.ts', '.tsx', '.js', '.css', '.html', '.svg', '.txt', '.xml'])
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp'])
 const failures = []
+// This exact certificate was visually reviewed and explicitly authorized for publication.
+const reviewedDocuments = new Map([
+  [
+    'public/documents/opencv-summer-of-ai-2026.pdf',
+    '4336b7ded6fe12007740eb12fd1ae08f4165ea5a3cb954352c3e76977d560952',
+  ],
+])
 const patterns = [
   ['possible identity number', /\b[1-9]\d{5}(?:18|19|20)\d{9}[\dXx]\b/],
   ['private phone number', /(?<![\d.])(?:\+?86[\s-]?)?1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?![\d.])/],
@@ -34,7 +42,12 @@ async function inspect(path, isPublic = false) {
       failures.push(`${name}: embedded photo metadata`)
   }
   if (isPublic && ['.pdf', '.doc', '.docx', '.xlsx', '.zip', '.env', '.log'].includes(extension)) {
-    failures.push(`${name}: private document or archive requires explicit review`)
+    const reviewed = reviewedDocuments.get(name.replaceAll('\\', '/'))
+    const actual = createHash('sha256')
+      .update(await readFile(path))
+      .digest('hex')
+    if (!reviewed || actual !== reviewed)
+      failures.push(`${name}: private document or archive requires explicit review`)
   }
 }
 

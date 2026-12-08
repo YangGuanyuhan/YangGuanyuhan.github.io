@@ -6,7 +6,7 @@ import Badge from '@/components/ui/Badge'
 import type { Project } from '@/data/projects'
 import ProjectArtwork from './ProjectArtwork'
 import ProjectGlyph from '@/components/ui/ProjectGlyph'
-import FeatureScene from './FeatureScene'
+import OpenCVEvidence from './OpenCVEvidence'
 import { useLanguage } from '@/context/LanguageContext'
 
 function ProjectDetails({ project }: { project: Project }) {
@@ -72,7 +72,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
-        <FeatureScene />
+        <OpenCVEvidence />
         <div className="feature-proof">
           <span>
             <GitPullRequest size={18} aria-hidden="true" />

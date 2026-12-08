@@ -41,8 +41,17 @@ export const en = {
     sceneRight: 'Build together',
     replay: 'Replay matching',
     concept: 'Feature matching · conceptual visualization',
+    matchingTitle: 'LightGlue · Feature matching',
+    matchingExpand: 'Enlarge matching image',
+    matchingClose: 'Close matching image',
+    matchingAlt:
+      'LightGlue matches corresponding points across two viewpoints, with an easy example above and a difficult example below.',
+    certificateKicker: 'CERTIFICATE OF COMPLETION',
+    certificateAlt: 'OpenCV Summer of AI 2026 certificate of completion awarded to Guanyuhan Yang',
+    certificateDate: 'Mar 9 — Jul 29, 2026',
+    certificateAction: 'View certificate (PDF)',
     footnote:
-      'Open-source status last verified on Sep 8, 2026. Results describe each project’s own test environment. Visuals are conceptual; expand each project for technical details and sources.',
+      'Open-source status last verified on Sep 8, 2026. Results describe each project’s own test environment. Expand each project for technical details and sources.',
   },
   experience: {
     kicker: 'EXPERIENCE',
@@ -216,8 +225,15 @@ export const zh: typeof en = {
     sceneRight: '共同构建',
     replay: '重播匹配过程',
     concept: '特征匹配 · 概念示意',
-    footnote:
-      '开源状态核验于 2026.09.08；实验指标限于各项目测试环境。图形为技术概念示意，详情与公开来源可展开查看。',
+    matchingTitle: 'LightGlue · 特征匹配',
+    matchingExpand: '放大查看匹配图',
+    matchingClose: '关闭匹配图',
+    matchingAlt: 'LightGlue 在不同视角之间匹配对应特征点，上方为简单场景，下方为困难场景。',
+    certificateKicker: '项目结业证书',
+    certificateAlt: '授予 Guanyuhan Yang 的 OpenCV Summer of AI 2026 项目结业证书',
+    certificateDate: '2026 年 3 月 9 日 — 7 月 29 日',
+    certificateAction: '查看证书（PDF）',
+    footnote: '开源状态核验于 2026.09.08；实验指标限于各项目测试环境，详情与公开来源可展开查看。',
   },
   experience: {
     kicker: 'EXPERIENCE',

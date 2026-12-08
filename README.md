@@ -34,11 +34,22 @@ npm run preview
 - src/components/ui/BrandMark.tsx and public/favicon.svg: the little-sun mark.
 - src/components/ui/LiveMedia.tsx: muted autoplay, looping, offscreen pause, and manual playback.
 
-Motion powers restrained title, section, and feature-matching animations. Photos and live footage retain their original color. The page follows system light/dark appearance; interface motion supports Reduced Motion. As explicitly requested, live photographs autoplay independently of that interface preference and provide a pause button.
+Motion powers restrained title and section animations. Photos and live footage retain their original color. The page follows system light/dark appearance; interface motion supports Reduced Motion. As explicitly requested, live photographs autoplay independently of that interface preference and provide a pause button.
+
+## Asset library and OpenCV evidence
+
+All external media sources are stored in the project’s [assets/ library](assets/README.md). AGENTS.md requires future media to enter this library before web copies are generated. Original travel and live photos are under assets/photos/; OpenCV material is under assets/opencv/.
+
+The OpenCV project displays the supplied matching image with a full-size viewer and an OpenCV Summer of AI 2026 certificate preview linking to the complete PDF. The PDF is the exact original authorized by the user; the public-content check verifies its reviewed SHA-256.
+
+```sh
+node scripts/prepare-opencv-assets.mjs
+node scripts/optimize-images.mjs opencv-matching opencv-certificate
+```
 
 ## Photographs and live photos
 
-Full originals stay in the local, Git-ignored images/ folder. The 2026-12-08 upload is in images/20261208/: 12 original attachments, 9 unique photographs, including 8 embedded live videos. Duplicate originals are retained. Only optimized, metadata-free web photographs and the H.264/AAC video copies are published.
+Full originals stay in the local, Git-ignored assets/photos/ folder, moved intact from the former images/ folder. The 2026-12-08 upload is in assets/photos/20261208/: 12 original attachments, 9 unique photographs, including 8 embedded live videos. Duplicate originals are retained. Only optimized, metadata-free web photographs and the H.264/AAC video copies are published.
 
 ```sh
 node scripts/optimize-images.mjs tennis-sunset snorkeling shark

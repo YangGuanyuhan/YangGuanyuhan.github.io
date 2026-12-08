@@ -10,7 +10,9 @@ Manrope 用于展示标题，Inter 用于正文；字体随网站加载，无外
 
 ## 照片与实况
 
-12 份新附件的完整原件在本地 images/20261208/，该目录不公开、不提交到 Git。包含 9 份不同照片，其中 8 份 JPEG 含内嵌实况视频；3 份重复附件也保留。旧原图与旧网页照片均保留。
+所有外部素材统一存入 assets/ 素材库，约定见 AGENTS.md，对应关系见 assets/README.md。原 images/ 目录已整体移入 assets/photos/，逐文件核验哈希和大小。
+
+12 份新附件的完整原件在本地 assets/photos/20261208/，该目录不公开、不提交到 Git。包含 9 份不同照片，其中 8 份 JPEG 含内嵌实况视频；3 份重复附件也保留。旧原图与旧网页照片均保留。
 
 网页封面由 scripts/optimize-images.mjs 生成，指定名字可只处理本次素材，例如：
 
@@ -18,11 +20,17 @@ Manrope 用于展示标题，Inter 用于正文；字体随网站加载，无外
 node scripts/optimize-images.mjs tennis-sunset snorkeling shark
 ```
 
-实况由 scripts/prepare-live-photos.mjs 读取 JPEG 内的 MP4，并把完整提取视频留在 images/20261208/motion-originals/，H.264/AAC 网页副本写入 public/media/。需要本机 ffmpeg 与 ffprobe，核对帧数及时长后写入本地 import-report.json；重复运行会核对并复用已存在的副本，不删除或覆盖原件。
+实况由 scripts/prepare-live-photos.mjs 读取 JPEG 内的 MP4，并把完整提取视频留在 assets/photos/20261208/motion-originals/，H.264/AAC 网页副本写入 public/media/。需要本机 ffmpeg 与 ffprobe，核对帧数及时长后写入本地 import-report.json；重复运行会核对并复用已存在的副本，不删除或覆盖原件。
 
 相册内容在 src/data/gallery.ts，所有照片嵌入纵向页面，桌面多列、手机单列，无横向拖动、翻页或加载更多。实况静音自动循环，可见时播放、离屏暂停，允许手动暂停和放大。打开查看器暂停背景实况，Escape 关闭并返回焦点。查看器可通过原生视频控件开启原声音轨。
 
 实况媒体自动播放遵循本次用户的明确要求；系统减少动态设置用于关闭界面位移等装饰动效。
+
+## OpenCV 作品素材
+
+原始证书 PDF 和 easy_hard.jpg 在 assets/opencv/。证书按完整单页渲染预览，匹配图片保持完整内容与长宽比。页面位于 Projects/OpenCVEvidence.tsx，匹配图支持原生 dialog 放大、Escape 关闭和焦点返回；证书卡片打开完整 PDF。
+
+运行 node scripts/prepare-opencv-assets.mjs，再运行 node scripts/optimize-images.mjs opencv-matching opencv-certificate。新克隆使用已提交的 public/ 网页素材即可构建。PDF 发布副本与用户授权的原件逐字节一致，scripts/check-public-content.mjs 只放行这一文件及其已审核 SHA-256。
 
 ## 发布验收
 
